@@ -6,6 +6,7 @@ Firstly, to get spack set up, go to the spack source directory and source the se
 . spack/share/spack/setup-env.sh
 ```
 To set up the directory where spack will install the packages (this needs a lot of memory), copy the settings template ( https://spack.readthedocs.io/en/latest/config_yaml.html#config-yaml ) to etc/spack/site/config.yaml. 
+Modify the `root:` variable in that yaml to set the installation location spack uses.
 There, you can also enable cross-compilation using
 ```
 spack config add concretizer:targets:host_compatible:false
@@ -17,7 +18,7 @@ find "$HOME/.spack/package_repos" -path "*/repos/spack_repo/builtin/packages/gro
 ```
 look for a dictionary mapping the gromacs versions to the plumed versions and modify it for your version.
 Note that this is also necessary when disabling plumed for later scripts to identify the correct version.
-
+Then, run the `augment_plumed_patch_spack.sh` script and, when spack installations of gromacs with plumed fail, modify the listed `plumed_path_overrides.conf` based on the contained instructions.
 Then, to compile the gromacs versions for all architectures, call the install gmx all script. 
 The first argument has to be the gromacs version, and all later arguments will be appended to the install command. This way you can toggle spack versions, toggle compiler flags, etc.
 So, to install gromacs 2026.3 without plumed, run
@@ -40,5 +41,5 @@ to set up the modulefiles.
 
 ### Checklist - Installation Options
 
- - Check spack config etc/spack/site/config.yaml to set install location
+ - Check spack config etc/spack/site/config.yaml root to set install location
  - install_spack_gmx_all.sh : Check SPACK_ROOT -> install location  and module_root -> module file folder

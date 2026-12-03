@@ -35,7 +35,7 @@ fi
 . /etc/os-release
 DEBIANNAME="${VERSION_CODENAME}"
 #module_root="/net/opt/modulefiles"
-module_root="./modulefiles"
+module_root="/net/storage/boerries18/modulefiles"
 #SPACK_ROOT="/net/opt/spack_ag_netz/spack_${DEBIANNAME}"
 SPACK_ROOT="/net/storage/boerries18/spack"
 
